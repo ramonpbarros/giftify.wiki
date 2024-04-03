@@ -1,8 +1,6 @@
 
 ![Giftify Schema (1)](https://github.com/ramonpbarros/giftify/assets/5157463/e5990fde-20a5-49a2-b5c3-dcbcdae91b60)
 
-//// -- Giftify
-//// -- Tables and References
 ```
 Table users {
   user_id int [pk, increment]
