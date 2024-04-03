@@ -1,7 +1,7 @@
 
 ![Giftify Schema (1)](https://github.com/ramonpbarros/giftify/assets/5157463/e5990fde-20a5-49a2-b5c3-dcbcdae91b60)
 
-# Users
+## Users
 
 ```
 Table users {
@@ -15,7 +15,7 @@ Table users {
 }
 ```
 
-#Events
+## Events
 ```
 Table events {
   event_id int [pk, increment]
@@ -30,7 +30,7 @@ Table events {
 }
 ```
 
-# Attendees
+## Attendees
 ```
 Table attendees {
   attendee_id int [pk, increment]
@@ -41,7 +41,7 @@ Table attendees {
 }
 ```
 
-# WishLists
+## WishLists
 ```
 Table wishlists {
   wishlist_id int [pk, increment]
@@ -53,7 +53,7 @@ Table wishlists {
 }
 ```
 
-# Products
+## Products
 ```
 Table products {
   product_id int [pk, increment]
