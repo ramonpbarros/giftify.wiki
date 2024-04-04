@@ -1,6 +1,5 @@
 
-![Giftify Schema (2)](https://github.com/ramonpbarros/giftify/assets/5157463/fe738f49-19e9-460d-b24c-e86f3bee3eb7)
-
+![Giftify Schema (3)](https://github.com/ramonpbarros/giftify/assets/5157463/11646b27-4ab9-4497-8b3c-9fca27dffd68)
 
 ## Users
 
