@@ -1,5 +1,6 @@
 
-![Giftify Schema (1)](https://github.com/ramonpbarros/giftify/assets/5157463/e5990fde-20a5-49a2-b5c3-dcbcdae91b60)
+![Giftify Schema (2)](https://github.com/ramonpbarros/giftify/assets/5157463/fe738f49-19e9-460d-b24c-e86f3bee3eb7)
+
 
 ## Users
 
@@ -7,6 +8,9 @@
 Table users {
   user_id int [pk, increment]
   username varchar
+  firstName varchar
+  lastName varchar
+  bio varchar
   email varchar
   password varchar
   img_url varchar
@@ -25,6 +29,8 @@ Table events {
   event_description text
   max_gift_cost decimal(10, 2)
   max_attendees int
+  private boolean
+  img_url varchar
   createdAt datetime
   updatedAt datetime
 }
@@ -34,7 +40,7 @@ Table events {
 ```
 Table attendees {
   attendee_id int [pk, increment]
-  user_id int [ref: > users.user_id]
+  user_id int [ref: < users.user_id]
   event_id int [ref: > events.event_id]
   createdAt datetime
   updatedAt datetime
@@ -45,9 +51,8 @@ Table attendees {
 ```
 Table wishlists {
   wishlist_id int [pk, increment]
-  attendee_id int [ref: > attendees.attendee_id] 
+  attendee_id int [ref: - attendees.attendee_id] 
   event_id int [ref: > events.event_id]
-  occasion varchar
   createdAt datetime
   updatedAt datetime
 }
