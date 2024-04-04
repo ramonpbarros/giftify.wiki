@@ -353,7 +353,7 @@ Creates and returns the user's Event.
     ```json
     {
       "event_name": "Secret Buddy",
-      "event_name": "12/23/2024"
+      "event_date": "12/23/2024"
     }
     ```
 
