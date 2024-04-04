@@ -256,7 +256,7 @@ Returns the user's Events.
           "id": 1,
           "user_id": 1,
           "event_name": "Secret Santa",
-          "event_date": 12/24/2024,
+          "event_date": "12/24/2024",
           "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
           "max_gift_cost": 50.00,
           "max_attendees": null,
@@ -298,7 +298,7 @@ Returns the details of an event specified by its id.
       "id": 1,
       "user_id": 1,
       "event_name": "Secret Santa",
-      "event_date": 12/24/2024,
+      "event_date": "12/24/2024",
       "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
       "max_gift_cost": 50.00,
       "max_attendees": null,
@@ -353,7 +353,7 @@ Creates and returns the user's Event.
     ```json
     {
       "event_name": "Secret Buddy",
-      "event_date": 12/23/2024
+      "event_date": "12/23/2024"
     }
     ```
 
@@ -368,7 +368,7 @@ Creates and returns the user's Event.
       "id": 1,
       "user_id": 1,
       "event_name": "Secret Buddy",
-      "event_date": 12/23/2024,
+      "event_date": "12/23/2024",
       "event_description": null,
       "max_gift_cost": null,
       "max_attendees": null,
@@ -407,7 +407,7 @@ Creates and returns the user's Event.
     ```json
     {
       "event_name": "Updated Name",
-      "event_date": 12/20/2024,
+      "event_date": "12/20/2024",
       "event_description": "Updated description",
       "max_gift_cost": 50.00,
       "max_attendees": 20
@@ -425,7 +425,7 @@ Creates and returns the user's Event.
       "id": 1,
       "user_id": 1,
       "event_name": "Updated Name",
-      "event_date": 12/20/2024,
+      "event_date": "12/20/2024",
       "event_description": "Updated description",
       "max_gift_cost": 50.00,
       "max_attendees": 20,
