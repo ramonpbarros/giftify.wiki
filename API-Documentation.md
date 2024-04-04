@@ -240,7 +240,7 @@ Returns the user's Events.
 
 * Request
   * Method: GET
-  * URL: '/api/events/current'
+  * URL: '/api/events'
   * Body: none
 
 * Successful Response
@@ -260,6 +260,7 @@ Returns the user's Events.
           "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
           "max_gift_cost": 50.00,
           "max_attendees": null,
+          "private": true,
           "created_at": "2021-11-19 20:39:36",
           "updated_at": "2021-11-19 20:39:36"
         }
@@ -267,14 +268,39 @@ Returns the user's Events.
     }
     ```
 
-* Error response: User does not currently have an Event
-  * Status Code: 404
+### Get all Events joined or organized by the Current User
+
+Returns all the groups.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/events/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-    null
+    {
+      "Events": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "event_name": "Secret Santa",
+          "event_date": "12/24/2024",
+          "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
+          "max_gift_cost": 50.00,
+          "max_attendees": null,
+          "private": true,
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
+        }
+      ]
+    }
     ```
 
 ### Get details of an Event from an id
@@ -320,7 +346,7 @@ Returns the details of an event specified by its id.
           }
         }
       ],
-      "Owner": {
+      "Organizer": {
         "id": 1,
         "username": "John"
       }
@@ -353,7 +379,9 @@ Creates and returns the user's Event.
     ```json
     {
       "event_name": "Secret Buddy",
-      "event_date": "12/23/2024"
+      "event_description": "Some description",
+      "event_date": "12/23/2024",
+      "private": true,
     }
     ```
 
@@ -369,9 +397,10 @@ Creates and returns the user's Event.
       "user_id": 1,
       "event_name": "Secret Buddy",
       "event_date": "12/23/2024",
-      "event_description": null,
+      "event_description": "Some description",
       "max_gift_cost": null,
       "max_attendees": null,
+      "private": true,
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-19 20:39:36"
     }
@@ -388,10 +417,58 @@ Creates and returns the user's Event.
       "message": "Bad Request",
       "errors": {
         "event_name": "Event Name is required",
-        "event_date": "Event Date is required"
+        "event_date": "Event Date is required",
+        "private": "Private must be a boolean",
       }
     }
     ```
+
+### Add an Image to a Event based on the Event's id
+
+Create and return a new image for an event specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the organizer for the event
+* Request
+  * Method: POST
+  * URL: ?
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found"
+    }
+    ```
+
 
 ### Edit the Current User's Event
 
