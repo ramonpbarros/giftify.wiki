@@ -1,5 +1,5 @@
 
-![Giftify Schema (3)](https://github.com/ramonpbarros/giftify/assets/5157463/11646b27-4ab9-4497-8b3c-9fca27dffd68)
+![Giftify Schema (4)](https://github.com/ramonpbarros/giftify/assets/5157463/530a8b8d-b27c-4379-9c56-82a93cbe323f)
 
 ## Users
 
@@ -41,6 +41,7 @@ Table attendees {
   attendee_id int [pk, increment]
   user_id int [ref: < users.user_id]
   event_id int [ref: > events.event_id]
+  status boolean
   createdAt datetime
   updatedAt datetime
 }
