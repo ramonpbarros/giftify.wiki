@@ -583,7 +583,7 @@ Returns the attendees of an event specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: ?
+  * URL: /api/events/:eventId/attendees
   * Body: none
 
 * Successful Response: If you ARE the organizer of the event or a member of the event with a status of "co-host". Shows all attendees including those with a status of "pending".
@@ -599,17 +599,13 @@ Returns the attendees of an event specified by its id.
           "id": 2,
           "firstName": "Clark",
           "lastName": "Adams",
-          "Attendance": {
-            "status": "attending"
-          },
+          "status": true
         },
         {
           "id": 4,
           "firstName": "Jane",
           "lastName": "Doe",
-          "Attendance": {
-            "status": "pending"
-          },
+          "status": true
         },
       ]
     }
@@ -656,8 +652,8 @@ Request attendance for an event specified by id.
 * Require Authentication: true
 * Require Authorization: Current User must be a member of the group
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: POST
+  * URL: /api/events/:eventId/attendance
   * Headers:
     * Content-Type: application/json
   * Body: none
@@ -720,8 +716,8 @@ Change the status of an attendance for an event specified by id.
 * Require proper authorization: Current User must already be the organizer or
   have a attending the event with the status of "co-host"
 * Request
-  * Method: POST
-  * URL: ?
+  * Method: PUT
+  * URL: /api/events/:eventId/attendance
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -792,17 +788,10 @@ Delete an attendance to an event specified by id.
 * Require proper authorization: Current User must be the host of the event, or the user whose attendance is being deleted
 * Request
   * Method: DELETE
-  * URL: ?
+  * URL: /api/events/:eventId/attendance/:userId
   * Headers:
     * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "userId": 1
-    }
-    ```
-
+  * Body: none
 * Successful Response
   * Status Code: 200
   * Headers:
