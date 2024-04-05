@@ -586,7 +586,7 @@ Returns the attendees of an event specified by its id.
   * URL: /api/events/:eventId/attendees
   * Body: none
 
-* Successful Response: If you ARE the organizer of the event or a member of the event with a status of "co-host". Shows all attendees including those with a status of "pending".
+* Successful Response: If you ARE the organizer of the private event. Shows all attendees including those with a status false.
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -611,8 +611,7 @@ Returns the attendees of an event specified by its id.
     }
     ```
 
-* Successful Response: If you ARE NOT the organizer of the event or a member of the event with a status of "co-host". Shows all members that don't have a
-  status of "pending".
+* Successful Response: Shows all members of a public event.
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -625,9 +624,7 @@ Returns the attendees of an event specified by its id.
           "id": 2,
           "firstName": "Clark",
           "lastName": "Adams",
-          "Attendance": {
-            "status": "attending"
-          },
+          "status": null
         }
       ]
     }
@@ -650,7 +647,6 @@ Returns the attendees of an event specified by its id.
 Request attendance for an event specified by id.
 
 * Require Authentication: true
-* Require Authorization: Current User must be a member of the group
 * Request
   * Method: POST
   * URL: /api/events/:eventId/attendance
@@ -667,7 +663,7 @@ Request attendance for an event specified by id.
     ```json
     {
       "userId": 2,
-      "status": "pending"
+      "status": false
     }
     ```
 
@@ -725,7 +721,7 @@ Change the status of an attendance for an event specified by id.
     ```json
     {
       "userId": 2,
-      "status": "attending"
+      "status": true
     }
     ```
 
@@ -740,7 +736,7 @@ Change the status of an attendance for an event specified by id.
       "id": 1,
       "eventId": 1,
       "userId": 2,
-      "status": "attending"
+      "status": true
     }
     ```
 
@@ -756,7 +752,7 @@ Change the status of an attendance for an event specified by id.
     }
     ```
 
-* Error response: If changing the attendance status to "pending".
+* Error response: If changing the attendance status to false.
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -764,7 +760,7 @@ Change the status of an attendance for an event specified by id.
 
     ```json
     {
-      "message": "Cannot change an attendance status to pending"
+      "message": "Cannot change an attendance status to false."
     }
     ```
 
@@ -785,7 +781,7 @@ Change the status of an attendance for an event specified by id.
 Delete an attendance to an event specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Current User must be the host of the event, or the user whose attendance is being deleted
+* Require proper authorization: Current User must be the organizer of the event, or the user whose attendance is being deleted
 * Request
   * Method: DELETE
   * URL: /api/events/:eventId/attendance/:userId
@@ -843,8 +839,447 @@ Delete an attendance to an event specified by id.
 
 ## WISHLISTS
 
-### Get all Members of a Group specified by its id
+### Get all Wishlists
 
-Returns the members of a group specified by its id.
+Returns all wishlists.
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: /api/wishlists
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Wishlists": [
+        {
+          "wishlist_id": 1,
+          "attendee_id": 1,
+          "event_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+
+        },
+        {
+          "wishlist_id": 2,
+          "attendee_id": 2,
+          "event_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+
+        }
+      ]
+    }
+    ```
+
+### Get a Wishlist by ID
+
+Returns the details of a wishlist specified by its ID.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/wishlists/:wishlistId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "wishlist_id": 1,
+      "attendee_id": 1,
+      "event_id": 1,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+* Error response: Couldn't find a Wishlist with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Wishlist couldn't be found"
+    }
+    ```
+
+### Create a Wishlist
+
+Creates and returns a new wishlist.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/wishlists
+  * Body:
+    ```json
+    {
+      "attendee_id": 1,
+      "event_id": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "wishlist_id": 3,
+      "attendee_id": 1,
+      "event_id": 1,
+      "createdAt": "2024-04-04 12:00:00",
+      "updatedAt": "2024-04-04 12:00:00"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "attendee_id": "Attendee ID is required",
+        "event_id": "Event ID is required"
+      }
+    }
+    ```
+
+### Update a Wishlist
+
+Updates the details of a wishlist.
+
+* Require Authentication: true
+
+* Request
+  * Method: PUT
+  * URL: /api/wishlists/:wishlistId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "attendee_id": 2,
+      "event_id": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "wishlist_id": 3,
+      "attendee_id": 2,
+      "event_id": 1,
+      "createdAt": "2024-04-04 12:00:00",
+      "updatedAt": "2024-04-04 12:05:00"
+    }
+    ```
+
+* Error response: Couldn't find a Wishlist with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Wishlist couldn't be found"
+    }
+    ```
+
+### Delete a Wishlist
+
+Deletes(reset) a wishlist.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: /api/wishlists/:wishlistId
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Wishlist with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Wishlist couldn't be found"
+    }
+    ```
 
 ## PRODUCTS
+#### Get all Products in a Wishlist
+
+Returns all products in a specific wishlist.
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: '/api/wishlists/:wishlistId/products'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Products": [
+        {
+          "product_id": 1,
+          "wishlist_id": 1,
+          "product_name": "Gift Card",
+          "product_description": "Amazon Gift Card",
+          "product_image_url": "image url",
+          "product_price": 25.00,
+          "product_link": "https://www.amazon.com/gift-card",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        },
+        {
+          "product_id": 2,
+          "wishlist_id": 1,
+          "product_name": "Coffee Mug",
+          "product_description": "Funny Coffee Mug",
+          "product_image_url": "image url",
+          "product_price": 10.00,
+          "product_link": "https://www.example.com/coffee-mug",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+#### Get a Product by ID
+
+Returns the details of a product specified by its ID.
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: '/api/wishlists/:wishlistId/products/:productId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "product_id": 1,
+      "wishlist_id": 1,
+      "product_name": "Gift Card",
+      "product_description": "Amazon Gift Card",
+      "product_image_url": "image url",
+      "product_price": 25.00,
+      "product_link": "https://www.amazon.com/gift-card",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error response: Couldn't find a Product with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found"
+    }
+    ```
+#### Create a Product in a Wishlist
+
+Creates and returns a new product in a wishlist.
+
+* Require Authentication: true
+
+* Request
+  * Method: POST
+  * URL: '/api/wishlists/:wishlistId/products'
+  * Body:
+
+    ```json
+    {
+      "product_name": "Laptop",
+      "product_description": "MacBook Pro",
+      "product_image_url": "image url",
+      "product_price": 1500.00,
+      "product_link": "https://www.apple.com/macbook-pro"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "product_id": 3,
+      "wishlist_id": 1,
+      "product_name": "Laptop",
+      "product_description": "MacBook Pro",
+      "product_image_url": "image url",
+      "product_price": 1500.00,
+      "product_link": "https://www.apple.com/macbook-pro",
+      "createdAt": "2024-04-04 12:00:00",
+      "updatedAt": "2024-04-04 12:00:00"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "product_name": "Product Name is required",
+        "product_price": "Product Price is required"
+      }
+    }
+    ```
+
+#### Update a Product in a Wishlist
+
+Updates the details of a product in a wishlist.
+
+* Require Authentication: true
+
+* Request
+  * Method: PUT
+  * URL: '/api/wishlists/:wishlistId/products/:productId'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "product_name": "Updated Laptop",
+      "product_description": "Updated MacBook Pro",
+      "product_image_url": "updated image url",
+      "product_price": 1600.00,
+      "product_link": "https://www.apple.com/updated-macbook-pro"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "product_id": 3,
+      "wishlist_id": 1,
+      "product_name": "Updated Laptop",
+      "product_description": "Updated MacBook Pro",
+      "product_image_url": "updated image url",
+      "product_price": 1600.00,
+      "product_link": "https://www.apple.com/updated-macbook-pro",
+      "createdAt": "2024-04-04 12:00:00",
+      "updatedAt": "2024-04-04 12:05:00"
+    }
+    ```
+
+* Error response: Couldn't find a Product with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found"
+    }
+    ```
+
+#### Delete a Product from a Wishlist
+
+Deletes a product from a wishlist.
+
+* Require Authentication: true
+
+* Request
+  * Method: DELETE
+  * URL: '/api/wishlists/:wishlistId/products/:productId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Product with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found"
+    }
+    ```
+
