@@ -418,6 +418,7 @@ Creates and returns the user's Event.
       "message": "Bad Request",
       "errors": {
         "event_name": "Event Name is required",
+        "event_description": "Event Descripition is required",
         "event_date": "Event Date is required",
         "private": "Private must be a boolean",
       }
