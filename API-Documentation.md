@@ -664,7 +664,7 @@ Request attendance for an event specified by id.
     ```json
     {
       "userId": 2,
-      "status": false
+      "status": "pending"
     }
     ```
 
@@ -705,6 +705,18 @@ Request attendance for an event specified by id.
     }
     ```
 
+* Error response: Event has too many attendees
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Too many attendees in this event"
+    }
+    ```
+
 ### Change the status of an attendance for an event specified by id
 
 Change the status of an attendance for an event specified by id.
@@ -722,7 +734,7 @@ Change the status of an attendance for an event specified by id.
     ```json
     {
       "userId": 2,
-      "status": true
+      "status": "attending"
     }
     ```
 
@@ -737,7 +749,7 @@ Change the status of an attendance for an event specified by id.
       "id": 1,
       "eventId": 1,
       "userId": 2,
-      "status": true
+      "status": "attending"
     }
     ```
 
