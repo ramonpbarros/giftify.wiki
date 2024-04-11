@@ -852,7 +852,7 @@ Delete an attendance to an event specified by id.
 
 ## WISHLISTS
 
-### Get all Wishlists
+### Get all Wishlists from current user
 
 Returns all wishlists.
 
