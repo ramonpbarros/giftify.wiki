@@ -664,6 +664,7 @@ Request attendance for an event specified by id.
     ```json
     {
       "userId": 2,
+      "eventId": 2,
       "status": "pending"
     }
     ```
@@ -977,55 +978,6 @@ Creates and returns a new wishlist.
     }
     ```
 
-### Update a Wishlist
-
-Updates the details of a wishlist.
-
-* Require Authentication: true
-
-* Request
-  * Method: PUT
-  * URL: /api/wishlists/:wishlistId
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "attendee_id": 2,
-      "event_id": 1
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "wishlist_id": 3,
-      "attendee_id": 2,
-      "event_id": 1,
-      "createdAt": "2024-04-04 12:00:00",
-      "updatedAt": "2024-04-04 12:05:00"
-    }
-    ```
-
-* Error response: Couldn't find a Wishlist with the specified ID
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Wishlist couldn't be found"
-    }
-    ```
-
 ### Delete a Wishlist
 
 Deletes(reset) a wishlist.
@@ -1162,11 +1114,11 @@ Creates and returns a new product in a wishlist.
 
     ```json
     {
-      "product_name": "Laptop",
-      "product_description": "MacBook Pro",
-      "product_image_url": "image url",
-      "product_price": 1500.00,
-      "product_link": "https://www.apple.com/macbook-pro"
+      "productName": "Laptop",
+      "productDescription": "MacBook Pro",
+      "productImageUrl": "image url",
+      "productPrice": 1500.00,
+      "productLink": "https://www.apple.com/macbook-pro"
     }
     ```
 
@@ -1178,13 +1130,13 @@ Creates and returns a new product in a wishlist.
 
     ```json
     {
-      "product_id": 3,
-      "wishlist_id": 1,
-      "product_name": "Laptop",
-      "product_description": "MacBook Pro",
-      "product_image_url": "image url",
-      "product_price": 1500.00,
-      "product_link": "https://www.apple.com/macbook-pro",
+      "id": 3,
+      "wishlistId": 1,
+      "productName": "Laptop",
+      "productDescription": "MacBook Pro",
+      "productImageUrl": "image url",
+      "productPrice": 1500.00,
+      "productLink": "https://www.apple.com/macbook-pro",
       "createdAt": "2024-04-04 12:00:00",
       "updatedAt": "2024-04-04 12:00:00"
     }
@@ -1221,11 +1173,11 @@ Updates the details of a product in a wishlist.
 
     ```json
     {
-      "product_name": "Updated Laptop",
-      "product_description": "Updated MacBook Pro",
-      "product_image_url": "updated image url",
-      "product_price": 1600.00,
-      "product_link": "https://www.apple.com/updated-macbook-pro"
+      "productName": "Updated Laptop",
+      "productDescription": "Updated MacBook Pro",
+      "productImageUrl": "updated image url",
+      "productPrice": 1600.00,
+      "productLink": "https://www.apple.com/updated-macbook-pro"
     }
     ```
 
@@ -1237,13 +1189,13 @@ Updates the details of a product in a wishlist.
 
     ```json
     {
-      "product_id": 3,
-      "wishlist_id": 1,
-      "product_name": "Updated Laptop",
-      "product_description": "Updated MacBook Pro",
-      "product_image_url": "updated image url",
-      "product_price": 1600.00,
-      "product_link": "https://www.apple.com/updated-macbook-pro",
+      "id": 3,
+      "wishlistId": 1,
+      "productName": "Updated Laptop",
+      "productDescription": "Updated MacBook Pro",
+      "productImageUrl": "updated image url",
+      "productPrice": 1600.00,
+      "productLink": "https://www.apple.com/updated-macbook-pro",
       "createdAt": "2024-04-04 12:00:00",
       "updatedAt": "2024-04-04 12:05:00"
     }
