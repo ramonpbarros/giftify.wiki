@@ -532,23 +532,6 @@ Creates and returns the user's Event.
     }
     ```
 
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bad Request",
-      "errors": {
-        "eventName": "Event name is required",
-        "eventDescription": "Description is required"
-      }
-    }
-    ```
-
-
 * Error response: User does not currently have an Event
   * Status Code: 404
   * Headers:
