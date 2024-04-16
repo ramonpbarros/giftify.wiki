@@ -313,22 +313,39 @@ Returns all the groups.
   * Body:
 
     ```json
-    {
-      "Events": [
+{
+    "id": 1,
+    "userId": 1,
+    "eventName": "A/a Secret Santa",
+    "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
+    "maxGiftCost": 50,
+    "maxAttendees": 15,
+    "private": true,
+    "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
+    "Attendees": [
         {
-          "id": 1,
-          "userId": 1,
-          "eventName": "Secret Santa",
-          "eventDate": "12/24/2024",
-          "eventDescription": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
-          "maxGiftCost": 50.00,
-          "maxAttendees": null,
-          "private": true,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+            "id": 1,
+            "username": "Demo-lition",
+            "Wishlist": {
+                "id": 1
+            }
+        },
+        {
+            "id": 2,
+            "username": "FakeUser1",
+            "Wishlist": {
+                "id": 2
+            }
         }
-      ]
-    }
+    ],
+    "Organizer": {
+        "id": 1,
+        "username": "Demo-lition"
+    },
+    "eventDate": "2024-12-20",
+    "createdAt": "2024-04-13 18:53:32",
+    "updatedAt": "2024-04-13 18:53:32"
+}
     ```
 
 ### Get details of an Event specified by its id
