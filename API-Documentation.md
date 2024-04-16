@@ -737,7 +737,6 @@ Change the status of an attendance for an event specified by id.
 
     ```json
     {
-      "userId": 2,
       "status": "attending"
     }
     ```
@@ -777,7 +776,7 @@ Change the status of an attendance for an event specified by id.
 
     ```json
     {
-      "message": "Cannot change an attendance status to false."
+      "message": "Cannot change an attendance status to pending."
     }
     ```
 
