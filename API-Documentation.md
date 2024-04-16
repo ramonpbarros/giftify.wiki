@@ -281,16 +281,16 @@ Returns the Events.
       "Events": [
         {
           "id": 1,
-          "user_id": 1,
-          "event_name": "Secret Santa",
-          "event_date": "12/24/2024",
-          "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
-          "max_gift_cost": 50.00,
-          "max_attendees": null,
+          "userId": 1,
+          "eventName": "Secret Santa",
+          "eventDate": "12/24/2024",
+          "eventDescription": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
+          "maxGiftCost": 50.00,
+          "maxAttendees": null,
           "private": true,
           "previewImage": "image url",
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
         }
       ]
     }
@@ -317,15 +317,15 @@ Returns all the groups.
       "Events": [
         {
           "id": 1,
-          "user_id": 1,
-          "event_name": "Secret Santa",
-          "event_date": "12/24/2024",
-          "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
-          "max_gift_cost": 50.00,
-          "max_attendees": null,
+          "userId": 1,
+          "eventName": "Secret Santa",
+          "eventDate": "12/24/2024",
+          "eventDescription": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
+          "maxGiftCost": 50.00,
+          "maxAttendees": null,
           "private": true,
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
         }
       ]
     }
@@ -350,14 +350,14 @@ Returns the details of an event specified by its id.
     ```json
     {
       "id": 1,
-      "user_id": 1,
-      "event_name": "Secret Santa",
-      "event_date": "12/24/2024",
-      "event_description": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
-      "max_gift_cost": 50.00,
-      "max_attendees": null,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36",
+      "userId": 1,
+      "eventName": "Secret Santa",
+      "eventDate": "12/24/2024",
+      "eventDescription": "Join our Secret Santa event! Participants will anonymously exchange gifts, spreading holiday cheer and surprises. Get ready to share the joy of giving without revealing your identity. Let the festive fun begin!",
+      "maxGiftCost": 50.00,
+      "maxAttendees": null,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
       "Attendees": [
         {
           "id": 1,
@@ -406,9 +406,9 @@ Creates and returns the user's Event.
 
     ```json
     {
-      "event_name": "Secret Buddy",
-      "event_description": "Some description",
-      "event_date": "12/23/2024",
+      "eventName": "Secret Buddy",
+      "eventDescription": "Some description",
+      "eventDate": "12/23/2024",
       "private": true,
     }
     ```
@@ -422,15 +422,15 @@ Creates and returns the user's Event.
     ```json
     {
       "id": 1,
-      "user_id": 1,
-      "event_name": "Secret Buddy",
-      "event_date": "12/23/2024",
-      "event_description": "Some description",
-      "max_gift_cost": null,
-      "max_attendees": null,
+      "userId": 1,
+      "eventName": "Secret Buddy",
+      "eventDate": "12/23/2024",
+      "eventDescription": "Some description",
+      "maxGiftCost": null,
+      "maxAttendees": null,
       "private": true,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -444,59 +444,13 @@ Creates and returns the user's Event.
     {
       "message": "Bad Request",
       "errors": {
-        "event_name": "Event Name is required",
-        "event_description": "Event Descripition is required",
-        "event_date": "Event Date is required",
+        "eventName": "Event Name is required",
+        "eventDescription": "Event Descripition is required",
+        "eventDate": "Event Date is required",
         "private": "Private must be a boolean",
       }
     }
     ```
-
-### Add an Image to a Event based on the Event's id
-
-Create and return a new image for an event specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Current User must be the organizer for the event
-* Request
-  * Method: POST
-  * URL: /api/events/:eventId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Event with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Event couldn't be found"
-    }
-    ```
-
 
 ### Edit the Current User's Event
 
@@ -511,11 +465,11 @@ Create and return a new image for an event specified by id.
 
     ```json
     {
-      "event_name": "Updated Name",
-      "event_date": "12/20/2024",
-      "event_description": "Updated description",
-      "max_gift_cost": 50.00,
-      "max_attendees": 20
+      "eventName": "Updated Name",
+      "eventDate": "12/20/2024",
+      "eventDescription": "Updated description",
+      "maxGiftCost": 50.00,
+      "maxAttendees": 20
     }
     ```
 
@@ -528,14 +482,14 @@ Create and return a new image for an event specified by id.
     ```json
     {
       "id": 1,
-      "user_id": 1,
-      "event_name": "Updated Name",
-      "event_date": "12/20/2024",
-      "event_description": "Updated description",
-      "max_gift_cost": 50.00,
-      "max_attendees": 20,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
+      "userId": 1,
+      "eventName": "Updated Name",
+      "eventDate": "12/20/2024",
+      "eventDescription": "Updated description",
+      "maxGiftCost": 50.00,
+      "maxAttendees": 20,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -837,7 +791,7 @@ Delete an attendance to an event specified by id.
 
     ```json
     {
-      "message": "Successfully deleted attendance from event"
+      "message": "Successfully deleted"
     }
     ```
 
@@ -901,17 +855,17 @@ Returns all wishlists.
     {
       "Wishlists": [
         {
-          "wishlist_id": 1,
-          "attendee_id": 1,
-          "event_id": 1,
+          "id": 1,
+          "attendeeId": 1,
+          "eventId": 1,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
 
         },
         {
-          "wishlist_id": 2,
-          "attendee_id": 2,
-          "event_id": 1,
+          "id": 2,
+          "attendeeId": 2,
+          "eventId": 1,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
 
@@ -938,9 +892,9 @@ Returns the details of a wishlist specified by its ID.
 
     ```json
     {
-      "wishlist_id": 1,
-      "attendee_id": 1,
-      "event_id": 1,
+      "id": 1,
+      "attendeeId": 1,
+      "eventId": 1,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -968,8 +922,8 @@ Creates and returns a new wishlist.
   * Body:
     ```json
     {
-      "attendee_id": 1,
-      "event_id": 1
+      "attendeeId": 1,
+      "eventId": 1
     }
     ```
 
@@ -981,9 +935,9 @@ Creates and returns a new wishlist.
 
     ```json
     {
-      "wishlist_id": 3,
-      "attendee_id": 1,
-      "event_id": 1,
+      "id": 3,
+      "attendeeId": 1,
+      "eventId": 1,
       "createdAt": "2024-04-04 12:00:00",
       "updatedAt": "2024-04-04 12:00:00"
     }
@@ -999,8 +953,8 @@ Creates and returns a new wishlist.
     {
       "message": "Bad Request",
       "errors": {
-        "attendee_id": "Attendee ID is required",
-        "event_id": "Event ID is required"
+        "attendeeId": "Attendee id is required",
+        "eventId": "Event id is required"
       }
     }
     ```
@@ -1062,24 +1016,24 @@ Returns all products in a specific wishlist.
     {
       "Products": [
         {
-          "product_id": 1,
-          "wishlist_id": 1,
-          "product_name": "Gift Card",
-          "product_description": "Amazon Gift Card",
-          "product_image_url": "image url",
-          "product_price": 25.00,
-          "product_link": "https://www.amazon.com/gift-card",
+          "id": 1,
+          "wishlistId": 1,
+          "productName": "Gift Card",
+          "productDescription": "Amazon Gift Card",
+          "productImageUrl": "image url",
+          "productPrice": 25.00,
+          "productLink": "https://www.amazon.com/gift-card",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         },
         {
-          "product_id": 2,
-          "wishlist_id": 1,
-          "product_name": "Coffee Mug",
-          "product_description": "Funny Coffee Mug",
-          "product_image_url": "image url",
-          "product_price": 10.00,
-          "product_link": "https://www.example.com/coffee-mug",
+          "id": 2,
+          "wishlistId": 1,
+          "productName": "Coffee Mug",
+          "productDescription": "Funny Coffee Mug",
+          "productImageUrl": "image url",
+          "productPrice": 10.00,
+          "productLink": "https://www.example.com/coffee-mug",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -1105,13 +1059,13 @@ Returns the details of a product specified by its ID.
 
     ```json
     {
-      "product_id": 1,
-      "wishlist_id": 1,
-      "product_name": "Gift Card",
-      "product_description": "Amazon Gift Card",
-      "product_image_url": "image url",
-      "product_price": 25.00,
-      "product_link": "https://www.amazon.com/gift-card",
+      "id": 1,
+      "wishlistId": 1,
+      "productName": "Gift Card",
+      "productDescription": "Amazon Gift Card",
+      "productImageUrl": "image url",
+      "productPrice": 25.00,
+      "productLink": "https://www.amazon.com/gift-card",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -1179,8 +1133,8 @@ Creates and returns a new product in a wishlist.
     {
       "message": "Bad Request",
       "errors": {
-        "product_name": "Product Name is required",
-        "product_price": "Product Price is required"
+        "productName": "Product Name is required",
+        "productPrice": "Product Price is required"
       }
     }
     ```
