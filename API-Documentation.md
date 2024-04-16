@@ -590,7 +590,7 @@ Returns the attendees of an event specified by its id.
   * URL: /api/events/:eventId/attendees
   * Body: none
 
-* Successful Response: If you ARE the organizer of the private event. Shows all attendees including those with a status false.
+* Successful Response: If you ARE the organizer of the private event. Shows all attendees including those with a status pending.
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -603,13 +603,13 @@ Returns the attendees of an event specified by its id.
           "id": 2,
           "firstName": "Clark",
           "lastName": "Adams",
-          "status": true
+          "status": "attending"
         },
         {
           "id": 4,
           "firstName": "Jane",
           "lastName": "Doe",
-          "status": true
+          "status": "pending"
         },
       ]
     }
