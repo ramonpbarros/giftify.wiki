@@ -357,6 +357,18 @@ Returns all the groups.
     ]
     }
     ```
+* Error response: Couldn't find a Events for current user
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User is not attending any events"
+    }
+    ```
+
 
 ### Get details of an Event specified by its id
 
