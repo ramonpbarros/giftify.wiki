@@ -313,16 +313,16 @@ Returns all the groups.
   * Body:
 
     ```json
-{
-    "id": 1,
-    "userId": 1,
-    "eventName": "A/a Secret Santa",
-    "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
-    "maxGiftCost": 50,
-    "maxAttendees": 15,
-    "private": true,
-    "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
-    "Attendees": [
+    {
+       "id": 1,
+       "userId": 1,
+       "eventName": "A/a Secret Santa",
+       "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
+       "maxGiftCost": 50,
+       "maxAttendees": 15,
+       "private": true,
+       "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
+       "Attendees": [
         {
             "id": 1,
             "username": "Demo-lition",
@@ -337,15 +337,15 @@ Returns all the groups.
                 "id": 2
             }
         }
-    ],
-    "Organizer": {
-        "id": 1,
-        "username": "Demo-lition"
-    },
-    "eventDate": "2024-12-20",
-    "createdAt": "2024-04-13 18:53:32",
-    "updatedAt": "2024-04-13 18:53:32"
-}
+        ],
+       "Organizer": {
+          "id": 1,
+          "username": "Demo-lition"
+       },
+       "eventDate": "2024-12-20",
+       "createdAt": "2024-04-13 18:53:32",
+       "updatedAt": "2024-04-13 18:53:32"
+    }
     ```
 
 ### Get details of an Event specified by its id
