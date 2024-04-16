@@ -314,37 +314,47 @@ Returns all the groups.
 
     ```json
     {
-       "id": 1,
-       "userId": 1,
-       "eventName": "A/a Secret Santa",
-       "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
-       "maxGiftCost": 50,
-       "maxAttendees": 15,
-       "private": true,
-       "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
-       "Attendees": [
+    "Events": [
         {
             "id": 1,
-            "username": "Demo-lition",
-            "Wishlist": {
-                "id": 1
-            }
+            "userId": 1,
+            "eventName": "A/a Secret Santa",
+            "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
+            "maxGiftCost": 50,
+            "maxAttendees": 15,
+            "private": true,
+            "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
+            "eventDate": "2024-12-20",
+            "createdAt": "2024-04-16 03:32:10",
+            "updatedAt": "2024-04-16 03:32:10"
         },
         {
             "id": 2,
-            "username": "FakeUser1",
-            "Wishlist": {
-                "id": 2
-            }
+            "userId": 1,
+            "eventName": "Secret Buddy",
+            "eventDescription": "A fun Secret Santa event where participants exchange gifts anonymously.",
+            "maxGiftCost": 10,
+            "maxAttendees": 20,
+            "private": false,
+            "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
+            "eventDate": "2024-12-15",
+            "createdAt": "2024-04-16 03:32:10",
+            "updatedAt": "2024-04-16 03:32:10"
+        },
+        {
+            "id": 3,
+            "userId": 2,
+            "eventName": "Work Secret Buddy",
+            "eventDescription": "A fun Secret Buddy event where participants exchange gifts anonymously.",
+            "maxGiftCost": null,
+            "maxAttendees": 2,
+            "private": true,
+            "imgUrl": "https://res.cloudinary.com/drv1e8rjp/image/upload/v1711245334/frame_one_uf6eoa.jpg",
+            "eventDate": "2024-12-13",
+            "createdAt": "2024-04-16 03:32:10",
+            "updatedAt": "2024-04-16 03:32:10"
         }
-        ],
-       "Organizer": {
-          "id": 1,
-          "username": "Demo-lition"
-       },
-       "eventDate": "2024-12-20",
-       "createdAt": "2024-04-13 18:53:32",
-       "updatedAt": "2024-04-13 18:53:32"
+    ]
     }
     ```
 
